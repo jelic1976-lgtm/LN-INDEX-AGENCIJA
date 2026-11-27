@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LN INDEX – računovodstvene, poreske i kadrovske usluge za sigurno i uspješno poslovanje.">
+  <title>LN INDEX | Agencija knjigovodstvenih usluga</title>
+  <style>
+    :root{
+      --navy:#08265b; --blue:#0878e8; --bright:#16a5f7; --ink:#10264b;
+      --muted:#536783; --pale:#edf6ff; --line:#dce9f7; --white:#fff;
+      --shadow:0 16px 42px rgba(17,66,126,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#fff}
+    a{text-decoration:none;color:inherit}
+    .wrap{width:min(1200px,92%);margin:auto}
+    header{height:88px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:230px}
+    .logo{width:54px;height:54px}
+    .brand strong{font-size:29px;letter-spacing:-1.2px;color:var(--navy);line-height:1}
+    .brand strong span{color:var(--blue)}
+    .brand small{display:block;font-size:11px;letter-spacing:4px;font-weight:700;margin-top:6px;color:#263d60}
+    nav{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:650;color:#18345f}
+    nav a:hover{color:var(--blue)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:linear-gradient(110deg,var(--blue),#0753c8);color:#fff;padding:14px 22px;font-weight:700;box-shadow:0 8px 20px rgba(0,105,220,.2);transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,105,220,.27)}
+    .menu{display:none;border:0;background:#eaf4ff;color:var(--navy);font-size:24px;border-radius:12px;padding:8px 13px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#f7fbff 0%,#edf6ff 52%,#dceeff 100%);min-height:580px}
+    .hero:before{content:"";position:absolute;width:560px;height:560px;border:1px solid rgba(21,133,235,.12);border-radius:50%;right:-130px;top:-180px;box-shadow:0 0 0 45px rgba(21,133,235,.035),0 0 0 95px rgba(21,133,235,.025)}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:24px;min-height:580px;padding:55px 0 75px}
+    .eyebrow{font-size:13px;font-weight:800;letter-spacing:2.5px;color:var(--navy);text-transform:uppercase;display:flex;align-items:center;gap:14px}
+    .eyebrow:after{content:"";height:2px;width:90px;background:var(--blue)}
+    h1{font-size:clamp(46px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:24px 0 20px;color:var(--navy)}
+    h1 span{display:block;color:var(--blue)}
+    .intro{font-size:19px;line-height:1.6;color:#304967;max-width:570px;margin:0 0 30px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn.secondary{background:#fff;color:var(--navy);border:1px solid #b9d4f1;box-shadow:none}
+    .hero-art{position:relative;min-height:390px;display:flex;align-items:center;justify-content:center}.hero-photo{display:block;width:100%;height:390px;object-fit:cover;object-position:center;border-radius:26px;box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.9)}
+    .services{position:relative;margin-top:-45px;z-index:2}
+    .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .service{background:#fff;border:1px solid #e0ebf7;border-radius:18px;padding:24px 20px;box-shadow:var(--shadow);min-height:145px;display:flex;gap:15px;align-items:flex-start;transition:.2s}
+    .service:hover{transform:translateY(-5px);border-color:#9acbfa}
+    .icon{flex:0 0 54px;width:54px;height:54px;border-radius:15px;background:#eaf5ff;display:grid;place-items:center;color:var(--blue)}
+    .icon svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .service h3{margin:3px 0 8px;font-size:16px;color:var(--navy)}
+    .service p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+    .trust{padding:76px 0 70px}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .trust-item{display:flex;align-items:center;gap:15px;padding:10px 18px;border-right:1px solid var(--line)}
+    .trust-item:last-child{border:0}
+    .trust-item .icon{background:transparent;width:50px;height:50px;flex-basis:50px}
+    .trust-item strong{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+    .trust-item span{font-size:13px;color:var(--muted)}
+    .about{background:#f4f9ff;padding:78px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    .section-head .eyebrow{justify-content:center}
+    .section-head .eyebrow:before{content:"";height:2px;width:55px;background:var(--blue)}
+    h2{font-size:clamp(30px,4vw,43px);color:var(--navy);letter-spacing:-1.4px;margin:15px 0}
+    .section-head p{color:var(--muted);line-height:1.7;margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .about-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+    .about-panel h3{color:var(--navy);font-size:22px;margin:0 0 14px}
+    .about-panel p{color:var(--muted);line-height:1.75;margin:0 0 20px}
+    .check{display:flex;gap:10px;align-items:center;margin:12px 0;color:#274466;font-weight:600}
+    .check b{color:var(--blue);font-size:19px}
+    .contact-band{padding:60px 0;background:linear-gradient(110deg,#08265b,#0758b7);color:white}
+    .contact-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .contact-inner h2{color:#fff;margin:0 0 8px}
+    .contact-inner p{margin:0;color:#d8eaff}
+    .contact-inner .btn{background:#fff;color:var(--navy);box-shadow:none;white-space:nowrap}
+    footer{background:#061d43;color:#d9e8fa;padding:36px 0}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    footer .brand strong{color:#fff} footer .brand small{color:#d4e4f7}
+    footer p{font-size:13px;color:#adc4e2;margin:0}
+    @media(max-width:1000px){
+      nav{gap:14px}.nav-cta{display:none}.service-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-grid{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:720px){
+      header{height:74px}.brand{min-width:0}.brand strong{font-size:23px}.brand small{font-size:9px;letter-spacing:3px}.logo{width:44px;height:44px}
+      .menu{display:block}nav{display:none;position:absolute;top:73px;left:0;right:0;background:#fff;padding:20px 5%;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}
+      nav.open{display:flex}.hero-grid{grid-template-columns:1fr;padding:55px 0 80px}.hero-art{min-height:260px}.hero-photo{height:300px}
+      h1{font-size:54px}.intro{font-size:17px}.services{margin-top:-48px}.service-grid{grid-template-columns:1fr}
+      .service{min-height:110px}.trust{padding:48px 0}.trust-grid{grid-template-columns:1fr 1fr;gap:8px}
+      .trust-item{border:0;padding:8px 0}.about-grid{grid-template-columns:1fr}.contact-inner{align-items:flex-start;flex-direction:column}
+      .footer-inner{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:420px){h1{font-size:45px}.trust-grid{grid-template-columns:1fr}.art-note{font-size:19px}.calculator{right:7%;transform:scale(.8) rotate(9deg)}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#pocetna" aria-label="LN INDEX početna">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M5 55h9V39H5zm15 0h9V29h-9zm15 0h9V18h-9zm15 0h9V8h-9z" fill="#0878e8"/>
+        <path d="M5 34 23 22l12 4L58 5M45 5h13v13" fill="none" stroke="#0878e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><strong>LN <span>INDEX</span></strong><small>KNJIGOVODSTVENA AGENCIJA</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#pocetna">Početna</a><a href="#onama">O nama</a><a href="#usluge">Usluge</a>
+      <a href="#usluge">Porezi</a><a href="#usluge">Kadrovska služba</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="nav-cta" href="#kontakt">Kontaktirajte nas&nbsp; →</a>
+    <button class="menu" aria-label="Otvori meni" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="pocetna">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Vaš partner u poslovnom uspjehu</div>
+        <h1>LN INDEX<span>KNJIGOVODSTVENA AGENCIJA</span></h1>
+        <p class="intro">Pouzdane računovodstvene, poreske i kadrovske usluge za vašu uspješnu i sigurnu poslovnu budućnost.</p>
+        <div class="actions">
+          <a class="btn" href="#usluge">Saznajte više <span>→</span></a>
+          <a class="btn secondary" href="#onama">O našoj agenciji <span>↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-photo" src="ln-index-knjigovodstvena-agencija.jpg" alt="Knjigovođa u modernoj kancelariji pregledava finansijsku dokumentaciju">
+      </div>
+    </div>
+  </section>
+
+  <section class="services wrap" id="usluge">
+    <div class="service-grid">
+      <article class="service">
+        <div class="icon"><svg viewBox="0 0 32 32"><rect x="5" y="3" width="22" height="26" rx="3"/><path d="M9 9h14M10 15h2m5 0h2m5 0h1M10 21h2m5 0h2m5 0h1M10 25h2m5 0h2"/></svg></div>
+        <div><h3>Računovodstvo</h3><p>Precizno i ažurno vođenje poslovnih knjiga i evidencija.</p></div>
+      </article>
+      <article class="service">
+        <div class="icon"><svg viewBox="0 0 32 32"><path d="M7 3h13l7 7v19H7zM20 3v8h7M11 17h12M11 22h8"/><circle cx="23" cy="24" r="5"/><path d="m21 24 1.5 1.5L25 22"/></svg></div>
+        <div><h3>Poresko savjetovanje</h3><p>Podrška u poreskim obavezama i pronalaženju odgovarajućih rješenja.</p></div>
+      </article>
+      <article class="service">
+        <div class="icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="5"/><path d="M6 27v-3a10 10 0 0 1 20 0v3M4 14a4 4 0 0 0 0 8m24-8a4 4 0 0 1 0 8"/></svg></div>
+        <div><h3>Plate i kadrovska služba</h3><p>Obračun zarada i administrativna podrška zaposlenima.</p></div>
+      </article>
+      <article class="service">
+        <div class="icon"><svg viewBox="0 0 32 32"><path d="m3 13 6-6 7 4 7-4 6 6-8 9-5-4-5 4zM9 7l-4 4m22-4 3 4M11 19l-3 4m13-4 3 4"/></svg></div>
+        <div><h3>Poslovno savjetovanje</h3><p>Praktična podrška u organizaciji i razvoju vašeg poslovanja.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="trust wrap">
+    <div class="trust-grid">
+      <div class="trust-item"><div class="icon"><svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7-5 11-11 14C10 26 5 22 5 15V7z"/><path d="m10 16 4 4 8-9"/></svg></div><div><strong>Pouzdanost</strong><span>i odgovornost</span></div></div>
+      <div class="trust-item"><div class="icon"><svg viewBox="0 0 32 32"><path d="M16 4v23M7 8h18M5 8l-4 9h8zM27 8l-4 9h8zM10 27h12"/></svg></div><div><strong>Stručnost</strong><span>i profesionalan pristup</span></div></div>
+      <div class="trust-item"><div class="icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="12"/><path d="M16 10v8l5 3M11 3h10"/></svg></div><div><strong>Blagovremenost</strong><span>u svim obavezama</span></div></div>
+      <div class="trust-item"><div class="icon"><svg viewBox="0 0 32 32"><path d="m3 13 6-6 7 4 7-4 6 6-8 9-5-4-5 4zM9 7l-4 4m22-4 3 4"/></svg></div><div><strong>Partnerstvo</strong><span>za dugoročan uspjeh</span></div></div>
+    </div>
+  </section>
+
+  <section class="about" id="onama">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">LN INDEX</div>
+        <h2>Vi vodite posao. Mi brinemo o brojkama.</h2>
+        <p>Vaš poslovni partner za uredno, odgovorno i pravovremeno ispunjavanje računovodstvenih i poreskih obaveza.</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h2>Više vremena za ono što je važno.</h2>
+          <p style="color:var(--muted);line-height:1.8">Poslovanje zahtijeva tačne informacije, dobru organizaciju i praćenje propisa. LN INDEX pruža podršku kako biste se mogli posvetiti razvoju svog poslovanja.</p>
+          <div class="check"><b>✓</b> Uredno i sistematično vođenje evidencija</div>
+          <div class="check"><b>✓</b> Pažljivo praćenje rokova i obaveza</div>
+          <div class="check"><b>✓</b> Jasna i pravovremena komunikacija</div>
+        </div>
+        <div class="about-panel">
+          <h3>Računovodstvo sa jasnim ciljem</h3>
+          <p>Naš cilj je da dobijete pouzdanu podršku, razumljive informacije i sigurnost u svakodnevnom poslovanju.</p>
+          <a class="btn" href="#kontakt">Razgovarajmo o saradnji&nbsp; →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-band" id="kontakt">
+    <div class="wrap contact-inner">
+      <div><h2>Spremni za sigurnije poslovanje?</h2><p>Kontaktirajte LN INDEX i razgovarajmo o vašim potrebama.</p></div>
+      <a class="btn" href="mailto:">Pošaljite upit&nbsp; →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a class="brand" href="#pocetna">
+      <svg class="logo" viewBox="0 0 64 64"><path d="M5 55h9V39H5zm15 0h9V29h-9zm15 0h9V18h-9zm15 0h9V8h-9z" fill="#38a9ff"/><path d="M5 34 23 22l12 4L58 5M45 5h13v13" fill="none" stroke="#38a9ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>LN <span>INDEX</span></strong><small>KNJIGOVODSTVENA AGENCIJA</small></span>
+    </a>
+    <p>© <span id="year"></span> LN INDEX. Sva prava zadržana.</p>
+    <p>Vaš pouzdan partner!</p>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
